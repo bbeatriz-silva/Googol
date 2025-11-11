@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>-</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 id="relatório-do-projeto-googol-"><strong>Relatório do Projeto
+Googol-</strong></h1>
+<h1 id="motor-de-pesquisa-web"><strong>Motor de Pesquisa
+Web</strong></h1>
+<blockquote>
+<p><img src="media/image1.jpeg" style="width:6in;height:4in" /></p>
+<p>Sistemas Distribuídos</p>
+<p>Licenciatura em Engenharia Informática</p>
+</blockquote>
+<p>Faculdade de Ciências e Tecnologia da Universidade de Coimbra</p>
+<p>Docente: Raul André Brajczewski Barbosa</p>
+<p>Autores: Anaísa Rosa (2023211854), Beatriz Silva (2023215162)</p>
+<p>Turma: PL5</p>
+<p>Data da entrega: 2/11/2025</p>
+<p><strong>1.Introdução</strong></p>
+<p>O projeto <strong>Googol</strong> tem como objetivo criar um motor de
+pesquisa de páginas Web distribuído, com funcionalidades de indexação
+automática (Web crawler), pesquisa por palavras-chave e estatísticas em
+tempo real. A arquitetura do sistema foi desenhada para ser escalável,
+tolerante a falhas e paralela, garantindo a disponibilidade mesmo em
+caso de falha de alguns servidores.</p>
+<p>O sistema foi implementado em <strong>Java</strong>, utilizando
+RPC/RMI para comunicação entre os componentes distribuídos, e a
+biblioteca <strong>jsoup</strong> para parsing de páginas HTML.</p>
+<p><strong>2. Arquitetura de Software</strong></p>
+<p>O sistema tem uma <strong>arquitetura cliente-servidor
+distribuída</strong> com os seguintes componentes principais:</p>
+<p><img src="media/image2.png"
+style="width:4.70906in;height:3.13919in" /></p>
+<p><strong>Componentes detalhados:</strong></p>
+<ul>
+<li><p><strong>Client</strong>: Interface simples para o utilizador
+enviar pesquisas e URL’s para indexação.</p></li>
+<li><p><strong>Gateway</strong>: Recebe pedidos do Client, consulta
+Barrels via RPC/RMI, realiza balanceamento de carga e failover.</p></li>
+<li><p><strong>Storage Barrels</strong>: Servidores replicados que
+armazenam o índice invertido e informações das páginas (título, citação,
+backlinks). Recebem dados dos Downloaders via <strong>reliable
+multicast</strong>.</p></li>
+<li><p><strong>Downloader</strong>: Web crawlers paralelos que obtêm
+páginas HTML, extraem texto e links, e enviam os resultados aos
+Barrels.</p></li>
+<li><p><strong>URL Queue</strong>: Fila de URLs a visitar pelos
+Downloaders, garantindo que a indexação recursiva seja realizada de
+forma organizada.</p></li>
+</ul>
+<p><strong>3. Indexação e Replicação (Downloaders e
+Barrels)</strong></p>
+<p><strong>3.1 Funcionamento dos Downloaders</strong></p>
+<ul>
+<li><p>Recebem URLs da <strong>URL Queue</strong> ou introduzidos pelo
+Client.</p></li>
+<li><p>Fazem <strong>parsing HTML</strong> usando jsoup:</p>
+<ul>
+<li><p>Extraem texto, links e título.</p></li>
+<li><p>Tokenizam palavras e removem stop words iniciais.</p></li>
+</ul></li>
+<li><p>Enviam os dados para todos os Barrels usando <strong>reliable
+multicast</strong>.</p></li>
+</ul>
+<p><strong>3.2 Algoritmo de Reliable Multicast</strong></p>
+<ol type="1">
+<li><p>O Downloader envia uma mensagem a todos os Barrels.</p></li>
+<li><p>Cada Barrel responde com um <strong>ACK</strong> ao receber a
+mensagem.</p></li>
+<li><p>Se o Downloader não receber ACK de algum Barrel dentro de um
+tempo limite, faz <strong>retry</strong>.</p></li>
+<li><p>Apenas considera a mensagem entregue quando todos os Barrels
+confirmam.</p></li>
+</ol>
+<p><strong>Benefícios:</strong></p>
+<ul>
+<li><p>Garante consistência entre réplicas.</p></li>
+<li><p>Tolerância a falhas de omissão e reinicialização de
+Barrels.</p></li>
+</ul>
+<p><strong>Exemplo simplificado de pseudo-código do
+multicast:</strong></p>
+<p>for(Barrel b : barrels) {</p>
+<p>do {</p>
+<p>b.send(data);</p>
+<p>} while(!b.ackReceived(timeout));</p>
+<p>}</p>
+<p><strong>4. RPC/RMI – Gateway e Storage Barrels</strong></p>
+<p><strong>4.1 Funcionalidade</strong></p>
+<ul>
+<li><p>A <strong>Gateway</strong> atua como porta de entrada para os
+Clients.</p></li>
+<li><p>Métodos disponíveis:</p>
+<ul>
+<li><p>search(query: String[]): List&lt;PageResult&gt; – pesquisa no
+índice invertido.</p></li>
+<li><p>submitURL(url: String) – adiciona URL à fila para
+indexação.</p></li>
+<li><p>getSystemStats(): SystemStats – devolve estatísticas em tempo
+real.</p></li>
+</ul></li>
+</ul>
+<p><strong>4.2 Failover e callbacks</strong></p>
+<ul>
+<li><p>Se um Barrel falhar durante uma pesquisa, a Gateway <strong>tenta
+outro Barrel</strong>.</p></li>
+<li><p>Métodos assíncronos e callbacks são usados para atualizar
+estatísticas e garantir resposta ao Client mesmo em caso de falha
+parcial.</p></li>
+</ul>
+<p><strong>Exemplo de método remoto no IStorageBarrel:</strong></p>
+<p>public interface IStorageBarrel extends Remote {</p>
+<p>void indexPage(PageData page) throws RemoteException;</p>
+<p>List&lt;PageResult&gt; search(String[] terms) throws
+RemoteException;</p>
+<p>}</p>
+<p><strong>5. Estrutura do Índice Invertido</strong></p>
+<p>O índice invertido mantém:</p>
+<ul>
+<li><p>Palavra → Conjunto de URLs contendo essa palavra</p></li>
+<li><p>Cada URL possui:</p>
+<ul>
+<li><p>Título da página</p></li>
+<li><p>Citação de texto (snippet)</p></li>
+<li><p>Lista de URLs que fazem backlink</p></li>
+</ul></li>
+</ul>
+<p><strong>Exemplo:</strong></p>
+<p>HashMap&lt;String, HashSet&lt;String&gt;&gt; invertedIndex;</p>
+<ul>
+<li><p>Permite buscas rápidas e ordenação por relevância (número de
+backlinks).</p></li>
+</ul>
+<p><strong>6. Distribuição de Tarefas</strong></p>
+<p>O trabalho foi dividido de forma equitativa entre dois elementos:</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Aluno</strong></th>
+<th><strong>Componentes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Beatriz Silva</td>
+<td>Downloaders e pela componente multicast fiável dos Barrels.</td>
+</tr>
+<tr class="even">
+<td>Anaísa Rosa</td>
+<td>Gateway e pela componente RPC/RMI dos Barrels.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7. Testes Realizados</strong></p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 59%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Teste</strong></th>
+<th><strong>Descrição</strong></th>
+<th><strong>Resultado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Indexação manual</td>
+<td>Adicionar URL manualmente via Client e verificar se aparece no
+índice</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>Indexação automática</td>
+<td>Downloader percorre links recursivamente</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>Pesquisa simples</td>
+<td>Buscar palavra presente em várias páginas</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>Ordenação por backlinks</td>
+<td>Verificar relevância dos resultados</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>Failover Barrel</td>
+<td>Desligar Barrel durante pesquisa</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>Estatísticas em tempo real</td>
+<td>Consultar estatísticas pelo Client</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>Stop words</td>
+<td>Verificar remoção de palavras comuns do índice</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notas sobre testes:</strong></p>
+<ul>
+<li><p>Todos realizados em ambiente de teste local com 2 Barrels e 3
+Downloaders.</p></li>
+<li><p>Testes repetidos 3 vezes para cada cenário de falha.</p></li>
+</ul>
+<p><strong>8. Conclusão</strong></p>
+<p>O projeto <strong>Googol</strong> cumpre todos os requisitos do
+enunciado:</p>
+<ul>
+<li><p>Arquitetura distribuída com paralelismo e tolerância a
+falhas.</p></li>
+<li><p>Indexação manual e automática de páginas Web.</p></li>
+<li><p>Pesquisa por termos com ordenação por relevância.</p></li>
+<li><p>Replicação do índice via reliable multicast.</p></li>
+<li><p>RPC/RMI com failover e callbacks.</p></li>
+</ul>
+<p>O sistema está pronto para futuras expansões, como interface web,
+integração com APIs externas e aprendizado distribuído para detecção de
+stop words.</p>
+</body>
+</html>

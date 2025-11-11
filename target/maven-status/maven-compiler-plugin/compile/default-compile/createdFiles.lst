@@ -1,0 +1,9 @@
+pt/uc/googol/downloader/Downloader.class
+pt/uc/googol/common/IGateway.class
+pt/uc/googol/storage/StorageBarrel$Result.class
+pt/uc/googol/storage/StorageBarrel.class
+pt/uc/googol/client/Client.class
+pt/uc/googol/gateway/URLQueue.class
+pt/uc/googol/gateway/Gateway.class
+pt/uc/googol/common/URLData.class
+pt/uc/googol/common/IStorageBarrel.class
